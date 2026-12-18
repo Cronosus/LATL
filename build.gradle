@@ -75,3 +75,7 @@ processResources
         exclude 'mcmod.info'
     }
 }
+
+processResources {
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
