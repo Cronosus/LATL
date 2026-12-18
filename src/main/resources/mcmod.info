@@ -1,0 +1,16 @@
+[
+{
+  "modid": "mod_latl",
+  "name": "Lamps and Traffic lights",
+  "description": "Add road signs and stuff",
+  "version": "1.2",
+  "mcversion": "1.7.10",
+  "url": "",
+  "updateUrl": "",
+  "authorList": ["wthieves"],
+  "credits": "The Forge and FML guys",
+  "logoFile": "",
+  "screenshots": [],
+  "dependencies": []
+}
+]
