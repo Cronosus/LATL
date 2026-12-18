@@ -2,81 +2,82 @@
  * Decompiled with CFR 0.152.
  * 
  * Could not load the following classes:
- *  cpw.mods.fml.relauncher.Side
- *  cpw.mods.fml.relauncher.SideOnly
- *  net.minecraft.block.Block
- *  net.minecraft.client.renderer.texture.IIconRegister
+ *  net.minecraft.block.BlockContainer
+ *  net.minecraft.block.material.Material
  *  net.minecraft.entity.player.EntityPlayer
- *  net.minecraft.init.Blocks
  *  net.minecraft.item.Item
- *  net.minecraft.item.ItemStack
- *  net.minecraft.util.MathHelper
+ *  net.minecraft.tileentity.TileEntity
+ *  net.minecraft.util.AxisAlignedBB
  *  net.minecraft.world.World
  */
 package wthieves.mods.latl;
 
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
-import net.minecraft.block.Block;
-import net.minecraft.client.renderer.texture.IIconRegister;
+import java.util.Random;
+import net.minecraft.block.material.Material;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.init.Blocks;
 import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
-import net.minecraft.util.MathHelper;
+import net.minecraft.tileentity.TileEntity;
+import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.world.World;
+import wthieves.mods.latl.LATLTileEntityPoleKnick;
 import wthieves.mods.latl.mod_LampsandTrafficlights;
 
-public class LATLItemPoleKnick
-extends Item {
-    public LATLItemPoleKnick(int i, Block block) {
-        this.maxStackSize = 8;
+public class LATLBlockPoleKnick
+extends TechnicalBlock {
+    static int el;
+    private Class anEntityClass;
+
+    public LATLBlockPoleKnick(int i, Class class1) {
+        super(Material.circuits);
+        this.anEntityClass = class1;
     }
 
-    @SideOnly(value=Side.CLIENT)
-    public void registerIcons(IIconRegister iconRegister) {
-        this.itemIcon = iconRegister.registerIcon("latl:IPoleKni");
+    public AxisAlignedBB getCollisionBoundingBoxFromPool(World par1World, int par2, int par3, int par4) {
+        this.setBlockBounds(0.4f, 0.0f, 0.4f, 0.6f, 1.0f, 0.6f);
+        return null;
     }
 
-    public boolean onItemUse(ItemStack itemstack, EntityPlayer entityplayer, World world, int i, int j, int k, int l, float un, float us, float ed) {
-        if (!world.isRemote) {
-            Block i1 = world.getBlock(i, j, k);
-            if (i1 == Blocks.snow) {
-                l = 0;
-            } else if (i1 != Blocks.vine) {
-                if (l == 0) {
-                    --j;
-                }
-                if (l == 1) {
-                    ++j;
-                }
-                if (l == 2) {
-                    --k;
-                }
-                if (l == 3) {
-                    ++k;
-                }
-                if (l == 4) {
-                    --i;
-                }
-                if (l == 5) {
-                    ++i;
-                }
-            }
-            Block n = world.getBlock(i, j - 1, k);
-            boolean x = true;
-            if (x) {
-                int m = MathHelper.floor_double((double)((double)(entityplayer.rotationYaw * 4.0f / 360.0f) + 0.5)) & 3;
-                Block block = mod_LampsandTrafficlights.blockPoleKnick;
-                if (world.setBlock(i, j, k, block)) {
-                    if (world.getBlock(i, j, k) == block) {
-                        world.setBlock(i, j, k, block, m, 2);
-                    }
-                    --itemstack.stackSize;
-                }
-            }
+    public boolean isOpaqueCube() {
+        return false;
+    }
+
+    public boolean renderAsNormalBlock() {
+        return false;
+    }
+
+    public int getRenderType() {
+        return -1;
+    }
+
+    public void onBlockAdded(World world, int i, int j, int k) {
+        super.onBlockAdded(world, i, j, k);
+    }
+
+    public TileEntity getBlockEntity() {
+        try {
+            return (TileEntity)this.anEntityClass.newInstance();
         }
-        return true;
+        catch (Exception exception) {
+            throw new RuntimeException(exception);
+        }
+    }
+
+    public boolean blockActivated(World world, int i, int j, int k, EntityPlayer player, int un, float us, float ed, float crap) {
+        TileEntity tileEntity = world.getTileEntity(i, j, k);
+        return tileEntity != null && !player.isSneaking();
+    }
+
+    public TileEntity createNewTileEntity(World world, int something) {
+        return new LATLTileEntityPoleKnick();
+    }
+
+    @Override
+    public Item getItemDropped(int metadata, Random random, int fortune) {
+        return mod_LampsandTrafficlights.itemPoleKnick;
+    }
+
+    public int quantityDropped(Random random) {
+        return 1;
     }
 }
 
