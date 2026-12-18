@@ -13,7 +13,6 @@
 package wthieves.mods.latl;
 
 import java.util.Random;
-import net.minecraft.block.BlockContainer;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
@@ -25,7 +24,7 @@ import wthieves.mods.latl.LATLTileEntityDoubleLamppost;
 import wthieves.mods.latl.mod_LampsandTrafficlights;
 
 public class LATLBlockDoubleLamppost
-extends BlockContainer {
+extends TechnicalBlock {
     private Class anEntityClass;
 
     public LATLBlockDoubleLamppost(int i, Class class1) {
