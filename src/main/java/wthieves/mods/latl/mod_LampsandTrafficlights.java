@@ -270,6 +270,7 @@ public class mod_LampsandTrafficlights {
 
     @Mod.EventHandler
     public void postInitialise(FMLPostInitializationEvent evt) {
+        proxy.hideTechnicalBlocksInNei();
     }
 
     static {
