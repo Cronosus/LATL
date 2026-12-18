@@ -1,0 +1,343 @@
+/*     */ package wthieves.mods.latl;
+/*     */ 
+/*     */ import net.minecraft.client.model.ModelBase;
+/*     */ import net.minecraft.client.model.ModelRenderer;
+/*     */ import net.minecraft.entity.Entity;
+/*     */ 
+/*     */ 
+/*     */ public class RRCrossLamps
+/*     */   extends ModelBase
+/*     */ {
+/*     */   ModelRenderer Pole;
+/*     */   ModelRenderer PoleConnect;
+/*     */   ModelRenderer PoleConnectBlock;
+/*     */   ModelRenderer PoleConnectV1;
+/*     */   ModelRenderer PoleConnectV2;
+/*     */   ModelRenderer PoleConnectV3;
+/*     */   ModelRenderer PoleConnectV4;
+/*     */   ModelRenderer Lamp1P1;
+/*     */   ModelRenderer Lamp1P2;
+/*     */   ModelRenderer Lamp2P1;
+/*     */   ModelRenderer Lamp2P2;
+/*     */   ModelRenderer Lamp3P1;
+/*     */   ModelRenderer Lamp3P2;
+/*     */   ModelRenderer Lamp4P2;
+/*     */   ModelRenderer Lamp4P1;
+/*     */   ModelRenderer Balk4;
+/*     */   ModelRenderer Balk4b;
+/*     */   ModelRenderer Balk4c;
+/*     */   ModelRenderer Balk3;
+/*     */   ModelRenderer Balk3b;
+/*     */   ModelRenderer Balk3c;
+/*     */   ModelRenderer Balk2;
+/*     */   ModelRenderer Balk2c;
+/*     */   ModelRenderer Balk2b;
+/*     */   ModelRenderer Balk1c;
+/*     */   ModelRenderer Balk1;
+/*     */   ModelRenderer Balk1b;
+/*     */   ModelRenderer PoleConnectHook21;
+/*     */   ModelRenderer PoleConnectHook22;
+/*     */   ModelRenderer PoleConnectHook23;
+/*     */   ModelRenderer PoleConnectHook11;
+/*     */   ModelRenderer PoleConnectHook12;
+/*     */   ModelRenderer PoleConnectHook13;
+/*     */   
+/*     */   public RRCrossLamps() {
+/*  46 */     this.field_78090_t = 64;
+/*  47 */     this.field_78089_u = 64;
+/*     */     
+/*  49 */     this.Pole = new ModelRenderer(this, 6, 0);
+/*  50 */     this.Pole.func_78789_a(-1.0F, -6.0F, -1.0F, 2, 16, 2);
+/*  51 */     this.Pole.func_78793_a(0.0F, 14.0F, 0.0F);
+/*  52 */     this.Pole.func_78787_b(64, 64);
+/*  53 */     this.Pole.field_78809_i = true;
+/*  54 */     setRotation(this.Pole, 0.0F, 0.0F, 0.0F);
+/*  55 */     this.PoleConnect = new ModelRenderer(this, 12, 0);
+/*  56 */     this.PoleConnect.func_78789_a(-4.0F, 0.0F, -0.5F, 8, 1, 1);
+/*  57 */     this.PoleConnect.func_78793_a(0.0F, 12.0F, 0.0F);
+/*  58 */     this.PoleConnect.func_78787_b(64, 64);
+/*  59 */     this.PoleConnect.field_78809_i = true;
+/*  60 */     setRotation(this.PoleConnect, 0.0F, 0.0F, 0.0F);
+/*  61 */     this.PoleConnectBlock = new ModelRenderer(this, 14, 2);
+/*  62 */     this.PoleConnectBlock.func_78789_a(-2.0F, 0.0F, -2.0F, 4, 1, 4);
+/*  63 */     this.PoleConnectBlock.func_78793_a(0.0F, 12.0F, 0.0F);
+/*  64 */     this.PoleConnectBlock.func_78787_b(64, 64);
+/*  65 */     this.PoleConnectBlock.field_78809_i = true;
+/*  66 */     setRotation(this.PoleConnectBlock, 0.0F, 0.0F, 0.0F);
+/*  67 */     this.PoleConnectV1 = new ModelRenderer(this, 30, 2);
+/*  68 */     this.PoleConnectV1.func_78789_a(-0.9F, -0.5F, 0.0F, 1, 1, 4);
+/*  69 */     this.PoleConnectV1.func_78793_a(-5.0F, 12.5F, 1.0F);
+/*  70 */     this.PoleConnectV1.func_78787_b(64, 64);
+/*  71 */     this.PoleConnectV1.field_78809_i = true;
+/*  72 */     setRotation(this.PoleConnectV1, -1.047198F, 0.0F, 0.0F);
+/*  73 */     this.PoleConnectV2 = new ModelRenderer(this, 30, 2);
+/*  74 */     this.PoleConnectV2.func_78789_a(-0.9F, -0.5F, 0.0F, 1, 1, 4);
+/*  75 */     this.PoleConnectV2.func_78793_a(-5.0F, 12.5F, -1.0F);
+/*  76 */     this.PoleConnectV2.func_78787_b(64, 64);
+/*  77 */     this.PoleConnectV2.field_78809_i = true;
+/*  78 */     setRotation(this.PoleConnectV2, -2.094395F, 0.0F, 0.0F);
+/*  79 */     this.PoleConnectV3 = new ModelRenderer(this, 30, 2);
+/*  80 */     this.PoleConnectV3.func_78789_a(-1.1F, -0.5F, 0.0F, 1, 1, 4);
+/*  81 */     this.PoleConnectV3.func_78793_a(6.0F, 12.5F, 1.0F);
+/*  82 */     this.PoleConnectV3.func_78787_b(64, 64);
+/*  83 */     this.PoleConnectV3.field_78809_i = true;
+/*  84 */     setRotation(this.PoleConnectV3, -1.047198F, 0.0F, 0.0F);
+/*  85 */     this.PoleConnectV3.field_78809_i = false;
+/*  86 */     this.PoleConnectV4 = new ModelRenderer(this, 30, 2);
+/*  87 */     this.PoleConnectV4.func_78789_a(-1.1F, -0.5F, 0.0F, 1, 1, 4);
+/*  88 */     this.PoleConnectV4.func_78793_a(6.0F, 12.5F, -1.0F);
+/*  89 */     this.PoleConnectV4.func_78787_b(64, 64);
+/*  90 */     this.PoleConnectV4.field_78809_i = true;
+/*  91 */     setRotation(this.PoleConnectV4, -2.094395F, 0.0F, 0.0F);
+/*  92 */     this.Lamp1P1 = new ModelRenderer(this, 26, 7);
+/*  93 */     this.Lamp1P1.func_78789_a(-3.0F, -1.5F, 0.0F, 5, 3, 1);
+/*  94 */     this.Lamp1P1.func_78793_a(6.0F, 15.5F, 2.5F);
+/*  95 */     this.Lamp1P1.func_78787_b(64, 64);
+/*  96 */     this.Lamp1P1.field_78809_i = true;
+/*  97 */     setRotation(this.Lamp1P1, -0.1745329F, 0.0F, 0.0F);
+/*  98 */     this.Lamp1P2 = new ModelRenderer(this, 14, 11);
+/*  99 */     this.Lamp1P2.func_78789_a(-2.0F, -2.5F, 0.0F, 3, 5, 1);
+/* 100 */     this.Lamp1P2.func_78793_a(6.0F, 15.5F, 2.5F);
+/* 101 */     this.Lamp1P2.func_78787_b(64, 64);
+/* 102 */     this.Lamp1P2.field_78809_i = true;
+/* 103 */     setRotation(this.Lamp1P2, -0.1745329F, 0.0081449F, 0.0F);
+/* 104 */     this.Lamp2P1 = new ModelRenderer(this, 14, 7);
+/* 105 */     this.Lamp2P1.func_78789_a(-3.0F, -1.5F, 0.0F, 5, 3, 1);
+/* 106 */     this.Lamp2P1.func_78793_a(-5.0F, 15.5F, 2.5F);
+/* 107 */     this.Lamp2P1.func_78787_b(64, 64);
+/* 108 */     this.Lamp2P1.field_78809_i = true;
+/* 109 */     setRotation(this.Lamp2P1, -0.1745329F, 0.0F, 0.0F);
+/* 110 */     this.Lamp2P2 = new ModelRenderer(this, 14, 11);
+/* 111 */     this.Lamp2P2.func_78789_a(-2.0F, -2.5F, 0.0F, 3, 5, 1);
+/* 112 */     this.Lamp2P2.func_78793_a(-5.0F, 15.5F, 2.5F);
+/* 113 */     this.Lamp2P2.func_78787_b(64, 64);
+/* 114 */     this.Lamp2P2.field_78809_i = true;
+/* 115 */     setRotation(this.Lamp2P2, -0.1745329F, 0.0081449F, 0.0F);
+/* 116 */     this.Lamp3P1 = new ModelRenderer(this, 14, 7);
+/* 117 */     this.Lamp3P1.func_78789_a(-2.0F, -1.5F, 0.0F, 5, 3, 1);
+/* 118 */     this.Lamp3P1.func_78793_a(6.0F, 15.5F, -2.5F);
+/* 119 */     this.Lamp3P1.func_78787_b(64, 64);
+/* 120 */     this.Lamp3P1.field_78809_i = true;
+/* 121 */     setRotation(this.Lamp3P1, -0.1745329F, 3.141593F, 0.0F);
+/* 122 */     this.Lamp3P2 = new ModelRenderer(this, 14, 11);
+/* 123 */     this.Lamp3P2.func_78789_a(-2.0F, -2.5F, -1.0F, 3, 5, 1);
+/* 124 */     this.Lamp3P2.func_78793_a(6.0F, 15.5F, -2.5F);
+/* 125 */     this.Lamp3P2.func_78787_b(64, 64);
+/* 126 */     this.Lamp3P2.field_78809_i = true;
+/* 127 */     setRotation(this.Lamp3P2, 0.1745329F, 0.0081449F, 0.0F);
+/* 128 */     this.Lamp4P2 = new ModelRenderer(this, 14, 11);
+/* 129 */     this.Lamp4P2.func_78789_a(-2.0F, -2.5F, -1.0F, 3, 5, 1);
+/* 130 */     this.Lamp4P2.func_78793_a(-5.0F, 15.5F, -2.5F);
+/* 131 */     this.Lamp4P2.func_78787_b(64, 64);
+/* 132 */     this.Lamp4P2.field_78809_i = true;
+/* 133 */     setRotation(this.Lamp4P2, 0.1745329F, 0.0F, 0.0F);
+/* 134 */     this.Lamp4P1 = new ModelRenderer(this, 14, 7);
+/* 135 */     this.Lamp4P1.func_78789_a(-2.0F, -1.5F, 0.0F, 5, 3, 1);
+/* 136 */     this.Lamp4P1.func_78793_a(-5.0F, 15.5F, -2.5F);
+/* 137 */     this.Lamp4P1.func_78787_b(64, 64);
+/* 138 */     this.Lamp4P1.field_78809_i = true;
+/* 139 */     setRotation(this.Lamp4P1, -0.1745329F, 3.141593F, 0.0F);
+/* 140 */     this.Balk4 = new ModelRenderer(this, 0, 0);
+/* 141 */     this.Balk4.func_78789_a(-1.5F, -1.5F, 1.0F, 2, 1, 1);
+/* 142 */     this.Balk4.func_78793_a(6.0F, 15.5F, 2.5F);
+/* 143 */     this.Balk4.func_78787_b(64, 64);
+/* 144 */     this.Balk4.field_78809_i = true;
+/* 145 */     setRotation(this.Balk4, -0.1745329F, 0.0081449F, 0.0F);
+/* 146 */     this.Balk4b = new ModelRenderer(this, 0, 2);
+/* 147 */     this.Balk4b.func_78789_a(-2.0F, -0.5F, 1.0F, 1, 1, 1);
+/* 148 */     this.Balk4b.func_78793_a(6.0F, 15.5F, 2.5F);
+/* 149 */     this.Balk4b.func_78787_b(64, 64);
+/* 150 */     this.Balk4b.field_78809_i = true;
+/* 151 */     setRotation(this.Balk4b, -0.1745329F, 0.0081449F, 0.0F);
+/* 152 */     this.Balk4c = new ModelRenderer(this, 0, 4);
+/* 153 */     this.Balk4c.func_78789_a(0.0F, -0.5F, 1.0F, 1, 1, 1);
+/* 154 */     this.Balk4c.func_78793_a(6.0F, 15.5F, 2.5F);
+/* 155 */     this.Balk4c.func_78787_b(64, 64);
+/* 156 */     this.Balk4c.field_78809_i = true;
+/* 157 */     setRotation(this.Balk4c, -0.1745329F, 0.0081449F, 0.0F);
+/* 158 */     this.Balk3 = new ModelRenderer(this, 0, 6);
+/* 159 */     this.Balk3.func_78789_a(-1.5F, -1.5F, 1.0F, 2, 1, 1);
+/* 160 */     this.Balk3.func_78793_a(-5.0F, 15.5F, 2.5F);
+/* 161 */     this.Balk3.func_78787_b(64, 64);
+/* 162 */     this.Balk3.field_78809_i = true;
+/* 163 */     setRotation(this.Balk3, -0.1745329F, 0.0081449F, 0.0F);
+/* 164 */     this.Balk3b = new ModelRenderer(this, 0, 8);
+/* 165 */     this.Balk3b.func_78789_a(-2.0F, -0.5F, 1.0F, 1, 1, 1);
+/* 166 */     this.Balk3b.func_78793_a(-5.0F, 15.5F, 2.5F);
+/* 167 */     this.Balk3b.func_78787_b(64, 64);
+/* 168 */     this.Balk3b.field_78809_i = true;
+/* 169 */     setRotation(this.Balk3b, -0.1745329F, 0.0081449F, 0.0F);
+/* 170 */     this.Balk3c = new ModelRenderer(this, 0, 10);
+/* 171 */     this.Balk3c.func_78789_a(0.0F, -0.5F, 1.0F, 1, 1, 1);
+/* 172 */     this.Balk3c.func_78793_a(-5.0F, 15.5F, 2.5F);
+/* 173 */     this.Balk3c.func_78787_b(64, 64);
+/* 174 */     this.Balk3c.field_78809_i = true;
+/* 175 */     setRotation(this.Balk3c, -0.1745329F, 0.0081449F, 0.0F);
+/* 176 */     this.Balk2 = new ModelRenderer(this, 0, 12);
+/* 177 */     this.Balk2.func_78789_a(-1.5F, -1.5F, -2.0F, 2, 1, 1);
+/* 178 */     this.Balk2.func_78793_a(6.0F, 15.5F, -2.5F);
+/* 179 */     this.Balk2.func_78787_b(64, 64);
+/* 180 */     this.Balk2.field_78809_i = true;
+/* 181 */     setRotation(this.Balk2, 0.1745329F, 0.0081449F, 0.0F);
+/* 182 */     this.Balk2c = new ModelRenderer(this, 0, 14);
+/* 183 */     this.Balk2c.func_78789_a(0.0F, -0.5F, -2.0F, 1, 1, 1);
+/* 184 */     this.Balk2c.func_78793_a(6.0F, 15.5F, -2.5F);
+/* 185 */     this.Balk2c.func_78787_b(64, 64);
+/* 186 */     this.Balk2c.field_78809_i = true;
+/* 187 */     setRotation(this.Balk2c, 0.1745329F, 0.0081449F, 0.0F);
+/* 188 */     this.Balk2b = new ModelRenderer(this, 0, 16);
+/* 189 */     this.Balk2b.func_78789_a(-2.0F, -0.5F, -2.0F, 1, 1, 1);
+/* 190 */     this.Balk2b.func_78793_a(6.0F, 15.5F, -2.5F);
+/* 191 */     this.Balk2b.func_78787_b(64, 64);
+/* 192 */     this.Balk2b.field_78809_i = true;
+/* 193 */     setRotation(this.Balk2b, 0.1745329F, 0.0081449F, 0.0F);
+/* 194 */     this.Balk1c = new ModelRenderer(this, 0, 18);
+/* 195 */     this.Balk1c.func_78789_a(0.0F, -0.5F, -2.0F, 1, 1, 1);
+/* 196 */     this.Balk1c.func_78793_a(-5.0F, 15.5F, -2.5F);
+/* 197 */     this.Balk1c.func_78787_b(64, 64);
+/* 198 */     this.Balk1c.field_78809_i = true;
+/* 199 */     setRotation(this.Balk1c, 0.1745329F, 0.0081449F, 0.0F);
+/* 200 */     this.Balk1 = new ModelRenderer(this, 0, 20);
+/* 201 */     this.Balk1.func_78789_a(-1.5F, -1.5F, -2.0F, 2, 1, 1);
+/* 202 */     this.Balk1.func_78793_a(-5.0F, 15.5F, -2.5F);
+/* 203 */     this.Balk1.func_78787_b(64, 64);
+/* 204 */     this.Balk1.field_78809_i = true;
+/* 205 */     setRotation(this.Balk1, 0.1745329F, 0.0081449F, 0.0F);
+/* 206 */     this.Balk1b = new ModelRenderer(this, 0, 22);
+/* 207 */     this.Balk1b.func_78789_a(-2.0F, -0.5F, -2.0F, 1, 1, 1);
+/* 208 */     this.Balk1b.func_78793_a(-5.0F, 15.5F, -2.5F);
+/* 209 */     this.Balk1b.func_78787_b(64, 64);
+/* 210 */     this.Balk1b.field_78809_i = true;
+/* 211 */     setRotation(this.Balk1b, 0.1745329F, 0.0081449F, 0.0F);
+/* 212 */     this.PoleConnectHook21 = new ModelRenderer(this, 22, 11);
+/* 213 */     this.PoleConnectHook21.func_78789_a(3.0F, 0.0F, -1.5F, 1, 1, 3);
+/* 214 */     this.PoleConnectHook21.func_78793_a(0.0F, 12.0F, 0.0F);
+/* 215 */     this.PoleConnectHook21.func_78787_b(64, 64);
+/* 216 */     this.PoleConnectHook21.field_78809_i = true;
+/* 217 */     setRotation(this.PoleConnectHook21, 0.0F, 0.0F, 0.0F);
+/* 218 */     this.PoleConnectHook22 = new ModelRenderer(this, 22, 15);
+/* 219 */     this.PoleConnectHook22.func_78789_a(4.0F, 0.0F, -1.5F, 2, 1, 1);
+/* 220 */     this.PoleConnectHook22.func_78793_a(0.0F, 12.0F, 0.0F);
+/* 221 */     this.PoleConnectHook22.func_78787_b(64, 64);
+/* 222 */     this.PoleConnectHook22.field_78809_i = true;
+/* 223 */     setRotation(this.PoleConnectHook22, 0.0F, 0.0F, 0.0F);
+/* 224 */     this.PoleConnectHook23 = new ModelRenderer(this, 22, 15);
+/* 225 */     this.PoleConnectHook23.func_78789_a(4.0F, 0.0F, 0.5F, 2, 1, 1);
+/* 226 */     this.PoleConnectHook23.func_78793_a(0.0F, 12.0F, 0.0F);
+/* 227 */     this.PoleConnectHook23.func_78787_b(64, 64);
+/* 228 */     this.PoleConnectHook23.field_78809_i = true;
+/* 229 */     setRotation(this.PoleConnectHook23, 0.0F, 0.0F, 0.0F);
+/* 230 */     this.PoleConnectHook11 = new ModelRenderer(this, 22, 11);
+/* 231 */     this.PoleConnectHook11.func_78789_a(-4.0F, 0.0F, -1.5F, 1, 1, 3);
+/* 232 */     this.PoleConnectHook11.func_78793_a(0.0F, 12.0F, 0.0F);
+/* 233 */     this.PoleConnectHook11.func_78787_b(64, 64);
+/* 234 */     this.PoleConnectHook11.field_78809_i = true;
+/* 235 */     setRotation(this.PoleConnectHook11, 0.0F, 0.0F, 0.0F);
+/* 236 */     this.PoleConnectHook12 = new ModelRenderer(this, 22, 15);
+/* 237 */     this.PoleConnectHook12.func_78789_a(-6.0F, 0.0F, -1.5F, 2, 1, 1);
+/* 238 */     this.PoleConnectHook12.func_78793_a(0.0F, 12.0F, 0.0F);
+/* 239 */     this.PoleConnectHook12.func_78787_b(64, 64);
+/* 240 */     this.PoleConnectHook12.field_78809_i = true;
+/* 241 */     setRotation(this.PoleConnectHook12, 0.0F, 0.0F, 0.0F);
+/* 242 */     this.PoleConnectHook13 = new ModelRenderer(this, 22, 15);
+/* 243 */     this.PoleConnectHook13.func_78789_a(-6.0F, 0.0F, 0.5F, 2, 1, 1);
+/* 244 */     this.PoleConnectHook13.func_78793_a(0.0F, 12.0F, 0.0F);
+/* 245 */     this.PoleConnectHook13.func_78787_b(64, 64);
+/* 246 */     this.PoleConnectHook13.field_78809_i = true;
+/* 247 */     setRotation(this.PoleConnectHook13, 0.0F, 0.0F, 0.0F);
+/*     */   }
+/*     */ 
+/*     */   
+/*     */   public void func_78088_a(Entity entity, float f, float f1, float f2, float f3, float f4, float f5) {
+/* 252 */     super.func_78088_a(entity, f, f1, f2, f3, f4, f5);
+/* 253 */     func_78087_a(f, f1, f2, f3, f4, f5, entity);
+/* 254 */     this.Pole.func_78785_a(f5);
+/* 255 */     this.PoleConnect.func_78785_a(f5);
+/* 256 */     this.PoleConnectBlock.func_78785_a(f5);
+/* 257 */     this.PoleConnectV1.func_78785_a(f5);
+/* 258 */     this.PoleConnectV2.func_78785_a(f5);
+/* 259 */     this.PoleConnectV3.func_78785_a(f5);
+/* 260 */     this.PoleConnectV4.func_78785_a(f5);
+/* 261 */     this.Lamp1P1.func_78785_a(f5);
+/* 262 */     this.Lamp1P2.func_78785_a(f5);
+/* 263 */     this.Lamp2P1.func_78785_a(f5);
+/* 264 */     this.Lamp2P2.func_78785_a(f5);
+/* 265 */     this.Lamp3P1.func_78785_a(f5);
+/* 266 */     this.Lamp3P2.func_78785_a(f5);
+/* 267 */     this.Lamp4P2.func_78785_a(f5);
+/* 268 */     this.Lamp4P1.func_78785_a(f5);
+/* 269 */     this.Balk4.func_78785_a(f5);
+/* 270 */     this.Balk4b.func_78785_a(f5);
+/* 271 */     this.Balk4c.func_78785_a(f5);
+/* 272 */     this.Balk3.func_78785_a(f5);
+/* 273 */     this.Balk3b.func_78785_a(f5);
+/* 274 */     this.Balk3c.func_78785_a(f5);
+/* 275 */     this.Balk2.func_78785_a(f5);
+/* 276 */     this.Balk2c.func_78785_a(f5);
+/* 277 */     this.Balk2b.func_78785_a(f5);
+/* 278 */     this.Balk1c.func_78785_a(f5);
+/* 279 */     this.Balk1.func_78785_a(f5);
+/* 280 */     this.Balk1b.func_78785_a(f5);
+/* 281 */     this.PoleConnectHook21.func_78785_a(f5);
+/* 282 */     this.PoleConnectHook22.func_78785_a(f5);
+/* 283 */     this.PoleConnectHook23.func_78785_a(f5);
+/* 284 */     this.PoleConnectHook11.func_78785_a(f5);
+/* 285 */     this.PoleConnectHook12.func_78785_a(f5);
+/* 286 */     this.PoleConnectHook13.func_78785_a(f5);
+/*     */   }
+/*     */ 
+/*     */   
+/*     */   public void render(float f5) {
+/* 291 */     this.Pole.func_78785_a(f5);
+/* 292 */     this.PoleConnect.func_78785_a(f5);
+/* 293 */     this.PoleConnectBlock.func_78785_a(f5);
+/* 294 */     this.PoleConnectV1.func_78785_a(f5);
+/* 295 */     this.PoleConnectV2.func_78785_a(f5);
+/* 296 */     this.PoleConnectV3.func_78785_a(f5);
+/* 297 */     this.PoleConnectV4.func_78785_a(f5);
+/* 298 */     this.Lamp1P1.func_78785_a(f5);
+/* 299 */     this.Lamp1P2.func_78785_a(f5);
+/* 300 */     this.Lamp2P1.func_78785_a(f5);
+/* 301 */     this.Lamp2P2.func_78785_a(f5);
+/* 302 */     this.Lamp3P1.func_78785_a(f5);
+/* 303 */     this.Lamp3P2.func_78785_a(f5);
+/* 304 */     this.Lamp4P2.func_78785_a(f5);
+/* 305 */     this.Lamp4P1.func_78785_a(f5);
+/* 306 */     this.Balk4.func_78785_a(f5);
+/* 307 */     this.Balk4b.func_78785_a(f5);
+/* 308 */     this.Balk4c.func_78785_a(f5);
+/* 309 */     this.Balk3.func_78785_a(f5);
+/* 310 */     this.Balk3b.func_78785_a(f5);
+/* 311 */     this.Balk3c.func_78785_a(f5);
+/* 312 */     this.Balk2.func_78785_a(f5);
+/* 313 */     this.Balk2c.func_78785_a(f5);
+/* 314 */     this.Balk2b.func_78785_a(f5);
+/* 315 */     this.Balk1c.func_78785_a(f5);
+/* 316 */     this.Balk1.func_78785_a(f5);
+/* 317 */     this.Balk1b.func_78785_a(f5);
+/* 318 */     this.PoleConnectHook21.func_78785_a(f5);
+/* 319 */     this.PoleConnectHook22.func_78785_a(f5);
+/* 320 */     this.PoleConnectHook23.func_78785_a(f5);
+/* 321 */     this.PoleConnectHook11.func_78785_a(f5);
+/* 322 */     this.PoleConnectHook12.func_78785_a(f5);
+/* 323 */     this.PoleConnectHook13.func_78785_a(f5);
+/*     */   }
+/*     */ 
+/*     */   
+/*     */   private void setRotation(ModelRenderer model, float x, float y, float z) {
+/* 328 */     model.field_78795_f = x;
+/* 329 */     model.field_78796_g = y;
+/* 330 */     model.field_78808_h = z;
+/*     */   }
+/*     */ 
+/*     */   
+/*     */   public void func_78087_a(float f, float f1, float f2, float f3, float f4, float f5, Entity entity) {
+/* 335 */     super.func_78087_a(f, f1, f2, f3, f4, f5, entity);
+/*     */   }
+/*     */ }
+
+
+/* Location:              P:\H\Downloads\jd-gui-windows-1.6.6\LampsAndTrafficlights-1.2-Minecraft_1.7.10.jar!\wthieves\mods\latl\RRCrossLamps.class
+ * Java compiler version: 6 (50.0)
+ * JD-Core Version:       1.1.3
+ */
