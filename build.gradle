@@ -26,7 +26,7 @@ targetCompatibility = JavaVersion.VERSION_1_8
 
 version = "1.2"
 group= "wthieves.mods.latl" // http://maven.apache.org/guides/mini/guide-naming-conventions.html
-archivesBaseName = "mod_latl"
+archivesBaseName = "LampsAndTrafficlights-1.2-Minecraft_1.7.10"
 
 repositories {
 	mavenCentral()
