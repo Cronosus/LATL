@@ -74,8 +74,6 @@ processResources
     from(sourceSets.main.resources.srcDirs) {
         exclude 'mcmod.info'
     }
-}
 
-processResources {
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 }
