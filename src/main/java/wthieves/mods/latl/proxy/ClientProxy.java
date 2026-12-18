@@ -1,44 +1,77 @@
-/*    */ package wthieves.mods.latl.proxy;
-/*    */ import cpw.mods.fml.client.registry.ClientRegistry;
-/*    */ import net.minecraft.client.renderer.tileentity.TileEntitySpecialRenderer;
-/*    */ import wthieves.mods.latl.LATLTileEntityDoubleLamppost;
-/*    */ import wthieves.mods.latl.LATLTileEntityPoleHor;
-/*    */ import wthieves.mods.latl.LATLTileEntityPoleHorRenderer;
-/*    */ import wthieves.mods.latl.LATLTileEntitySimpleLamppost;
-/*    */ import wthieves.mods.latl.RRTileEntityArmLRenderer;
-/*    */ import wthieves.mods.latl.RRTileEntityArmMRenderer;
-/*    */ import wthieves.mods.latl.RRTileEntityCrossSignPoleRenderer;
-/*    */ import wthieves.mods.latl.RRTileEntityPoleStub;
-/*    */ import wthieves.mods.latl.mod_LampsandTrafficlights;
-/*    */ import wthieves.mods.latl.network.AniCodec;
-/*    */ 
-/*    */ public class ClientProxy extends CommonProxy {
-/*    */   public void registerRenderInformation() {
-/* 17 */     mod_LampsandTrafficlights.networkWrapper.registerMessage(AniCodec.Handler.class, AniCodec.class, 0, Side.CLIENT);
-/* 18 */     Events();
-/* 19 */     ClientRegistry.bindTileEntitySpecialRenderer(LATLTileEntityLamppost.class, (TileEntitySpecialRenderer)new LATLTileEntityLamppostRenderer());
-/* 20 */     ClientRegistry.bindTileEntitySpecialRenderer(LATLTileEntityDoubleLamppost.class, (TileEntitySpecialRenderer)new LATLTileEntityDoubleLamppostRenderer());
-/* 21 */     ClientRegistry.bindTileEntitySpecialRenderer(LATLTileEntitySimpleLamppost.class, (TileEntitySpecialRenderer)new LATLTileEntitySimpleLamppostRenderer());
-/* 22 */     ClientRegistry.bindTileEntitySpecialRenderer(LATLTileEntityTrafficLight.class, (TileEntitySpecialRenderer)new LATLTileEntityTrafficLightRenderer());
-/* 23 */     ClientRegistry.bindTileEntitySpecialRenderer(LATLTileEntityPoleHor.class, (TileEntitySpecialRenderer)new LATLTileEntityPoleHorRenderer());
-/* 24 */     ClientRegistry.bindTileEntitySpecialRenderer(LATLTileEntityPoleVer.class, (TileEntitySpecialRenderer)new LATLTileEntityPoleVerRenderer());
-/* 25 */     ClientRegistry.bindTileEntitySpecialRenderer(LATLTileEntityPoleKnick.class, (TileEntitySpecialRenderer)new LATLTileEntityPoleKnickRenderer());
-/* 26 */     ClientRegistry.bindTileEntitySpecialRenderer(LATLTileEntityTrafficLightHang.class, (TileEntitySpecialRenderer)new LATLTileEntityTrafficLightRendererHang());
-/* 27 */     ClientRegistry.bindTileEntitySpecialRenderer(LATLTileEntityTrafficLightOnwall.class, (TileEntitySpecialRenderer)new LATLTileEntityTrafficLightRendererOnwall());
-/* 28 */     ClientRegistry.bindTileEntitySpecialRenderer(RRTileEntityArmL.class, (TileEntitySpecialRenderer)new RRTileEntityArmLRenderer());
-/* 29 */     ClientRegistry.bindTileEntitySpecialRenderer(RRTileEntityArmM.class, (TileEntitySpecialRenderer)new RRTileEntityArmMRenderer());
-/* 30 */     ClientRegistry.bindTileEntitySpecialRenderer(RRTileEntityArmS.class, (TileEntitySpecialRenderer)new RRTileEntityArmSRenderer());
-/* 31 */     ClientRegistry.bindTileEntitySpecialRenderer(RRTileEntityCrossLamps.class, (TileEntitySpecialRenderer)new RRTileEntityCrossLampsRenderer());
-/* 32 */     ClientRegistry.bindTileEntitySpecialRenderer(RRTileEntityCrossSign.class, (TileEntitySpecialRenderer)new RRTileEntityCrossSignRenderer());
-/* 33 */     ClientRegistry.bindTileEntitySpecialRenderer(RRTileEntityCrossSignPole.class, (TileEntitySpecialRenderer)new RRTileEntityCrossSignPoleRenderer());
-/* 34 */     ClientRegistry.bindTileEntitySpecialRenderer(RRTileEntityPoleStub.class, (TileEntitySpecialRenderer)new RRTileEntityPoleStubRenderer());
-/*    */   }
-/*    */   
-/*    */   public void Events() {}
-/*    */ }
-
-
-/* Location:              P:\H\Downloads\jd-gui-windows-1.6.6\LampsAndTrafficlights-1.2-Minecraft_1.7.10.jar!\wthieves\mods\latl\proxy\ClientProxy.class
- * Java compiler version: 6 (50.0)
- * JD-Core Version:       1.1.3
+/*
+ * Decompiled with CFR 0.152.
+ * 
+ * Could not load the following classes:
+ *  cpw.mods.fml.client.registry.ClientRegistry
+ *  cpw.mods.fml.relauncher.Side
+ *  net.minecraft.client.renderer.tileentity.TileEntitySpecialRenderer
  */
+package wthieves.mods.latl.proxy;
+
+import cpw.mods.fml.client.registry.ClientRegistry;
+import cpw.mods.fml.relauncher.Side;
+import net.minecraft.client.renderer.tileentity.TileEntitySpecialRenderer;
+import wthieves.mods.latl.LATLTileEntityDoubleLamppost;
+import wthieves.mods.latl.LATLTileEntityDoubleLamppostRenderer;
+import wthieves.mods.latl.LATLTileEntityLamppost;
+import wthieves.mods.latl.LATLTileEntityLamppostRenderer;
+import wthieves.mods.latl.LATLTileEntityPoleHor;
+import wthieves.mods.latl.LATLTileEntityPoleHorRenderer;
+import wthieves.mods.latl.LATLTileEntityPoleKnick;
+import wthieves.mods.latl.LATLTileEntityPoleKnickRenderer;
+import wthieves.mods.latl.LATLTileEntityPoleVer;
+import wthieves.mods.latl.LATLTileEntityPoleVerRenderer;
+import wthieves.mods.latl.LATLTileEntitySimpleLamppost;
+import wthieves.mods.latl.LATLTileEntitySimpleLamppostRenderer;
+import wthieves.mods.latl.LATLTileEntityTrafficLight;
+import wthieves.mods.latl.LATLTileEntityTrafficLightHang;
+import wthieves.mods.latl.LATLTileEntityTrafficLightOnwall;
+import wthieves.mods.latl.LATLTileEntityTrafficLightRenderer;
+import wthieves.mods.latl.LATLTileEntityTrafficLightRendererHang;
+import wthieves.mods.latl.LATLTileEntityTrafficLightRendererOnwall;
+import wthieves.mods.latl.RRTileEntityArmL;
+import wthieves.mods.latl.RRTileEntityArmLRenderer;
+import wthieves.mods.latl.RRTileEntityArmM;
+import wthieves.mods.latl.RRTileEntityArmMRenderer;
+import wthieves.mods.latl.RRTileEntityArmS;
+import wthieves.mods.latl.RRTileEntityArmSRenderer;
+import wthieves.mods.latl.RRTileEntityCrossLamps;
+import wthieves.mods.latl.RRTileEntityCrossLampsRenderer;
+import wthieves.mods.latl.RRTileEntityCrossSign;
+import wthieves.mods.latl.RRTileEntityCrossSignPole;
+import wthieves.mods.latl.RRTileEntityCrossSignPoleRenderer;
+import wthieves.mods.latl.RRTileEntityCrossSignRenderer;
+import wthieves.mods.latl.RRTileEntityPoleStub;
+import wthieves.mods.latl.RRTileEntityPoleStubRenderer;
+import wthieves.mods.latl.mod_LampsandTrafficlights;
+import wthieves.mods.latl.network.AniCodec;
+import wthieves.mods.latl.proxy.CommonProxy;
+
+public class ClientProxy
+extends CommonProxy {
+    @Override
+    public void registerRenderInformation() {
+        mod_LampsandTrafficlights.networkWrapper.registerMessage(AniCodec.Handler.class, AniCodec.class, 0, Side.CLIENT);
+        this.Events();
+        ClientRegistry.bindTileEntitySpecialRenderer(LATLTileEntityLamppost.class, (TileEntitySpecialRenderer)new LATLTileEntityLamppostRenderer());
+        ClientRegistry.bindTileEntitySpecialRenderer(LATLTileEntityDoubleLamppost.class, (TileEntitySpecialRenderer)new LATLTileEntityDoubleLamppostRenderer());
+        ClientRegistry.bindTileEntitySpecialRenderer(LATLTileEntitySimpleLamppost.class, (TileEntitySpecialRenderer)new LATLTileEntitySimpleLamppostRenderer());
+        ClientRegistry.bindTileEntitySpecialRenderer(LATLTileEntityTrafficLight.class, (TileEntitySpecialRenderer)new LATLTileEntityTrafficLightRenderer());
+        ClientRegistry.bindTileEntitySpecialRenderer(LATLTileEntityPoleHor.class, (TileEntitySpecialRenderer)new LATLTileEntityPoleHorRenderer());
+        ClientRegistry.bindTileEntitySpecialRenderer(LATLTileEntityPoleVer.class, (TileEntitySpecialRenderer)new LATLTileEntityPoleVerRenderer());
+        ClientRegistry.bindTileEntitySpecialRenderer(LATLTileEntityPoleKnick.class, (TileEntitySpecialRenderer)new LATLTileEntityPoleKnickRenderer());
+        ClientRegistry.bindTileEntitySpecialRenderer(LATLTileEntityTrafficLightHang.class, (TileEntitySpecialRenderer)new LATLTileEntityTrafficLightRendererHang());
+        ClientRegistry.bindTileEntitySpecialRenderer(LATLTileEntityTrafficLightOnwall.class, (TileEntitySpecialRenderer)new LATLTileEntityTrafficLightRendererOnwall());
+        ClientRegistry.bindTileEntitySpecialRenderer(RRTileEntityArmL.class, (TileEntitySpecialRenderer)new RRTileEntityArmLRenderer());
+        ClientRegistry.bindTileEntitySpecialRenderer(RRTileEntityArmM.class, (TileEntitySpecialRenderer)new RRTileEntityArmMRenderer());
+        ClientRegistry.bindTileEntitySpecialRenderer(RRTileEntityArmS.class, (TileEntitySpecialRenderer)new RRTileEntityArmSRenderer());
+        ClientRegistry.bindTileEntitySpecialRenderer(RRTileEntityCrossLamps.class, (TileEntitySpecialRenderer)new RRTileEntityCrossLampsRenderer());
+        ClientRegistry.bindTileEntitySpecialRenderer(RRTileEntityCrossSign.class, (TileEntitySpecialRenderer)new RRTileEntityCrossSignRenderer());
+        ClientRegistry.bindTileEntitySpecialRenderer(RRTileEntityCrossSignPole.class, (TileEntitySpecialRenderer)new RRTileEntityCrossSignPoleRenderer());
+        ClientRegistry.bindTileEntitySpecialRenderer(RRTileEntityPoleStub.class, (TileEntitySpecialRenderer)new RRTileEntityPoleStubRenderer());
+    }
+
+    public void Events() {
+    }
+}
+

@@ -1,75 +1,67 @@
-/*    */ package wthieves.mods.latl;
-/*    */ 
-/*    */ import net.minecraft.block.Block;
-/*    */ import net.minecraft.client.renderer.tileentity.TileEntitySpecialRenderer;
-/*    */ import net.minecraft.tileentity.TileEntity;
-/*    */ import net.minecraft.util.ResourceLocation;
-/*    */ import org.lwjgl.opengl.GL11;
-/*    */ 
-/*    */ 
-/*    */ 
-/*    */ public class RRTileEntityPoleStubRenderer
-/*    */   extends TileEntitySpecialRenderer
-/*    */ {
-/* 14 */   private RRPoleStub aModel = new RRPoleStub();
-/*    */ 
-/*    */ 
-/*    */ 
-/*    */   
-/* 19 */   private ResourceLocation Texture = new ResourceLocation("latl:textures/models/RRFoot.png");
-/*    */   static int j;
-/*    */   
-/*    */   public void renderAModelAt(RRTileEntityPoleStub tileentity, double d, double d1, double d2, float f) {
-/*    */     int i;
-/* 24 */     if (tileentity.func_145831_w() == null) {
-/*    */       
-/* 26 */       i = 0;
-/*    */     } else {
-/*    */       
-/* 29 */       Block block = tileentity.func_145838_q();
-/* 30 */       i = tileentity.func_145832_p();
-/* 31 */       if (block != null && i == 0)
-/*    */       {
-/* 33 */         i = tileentity.func_145832_p();
-/*    */       }
-/*    */     } 
-/* 36 */     GL11.glPushMatrix();
-/* 37 */     GL11.glTranslatef((float)d + 0.5F, (float)d1 - 1.5F, (float)d2 + 0.5F);
-/* 38 */     int j = 0;
-/* 39 */     if (i == 2)
-/*    */     {
-/* 41 */       j = -90;
-/*    */     }
-/* 43 */     if (i == 3)
-/*    */     {
-/* 45 */       j = -90;
-/*    */     }
-/* 47 */     if (i == 0)
-/*    */     {
-/* 49 */       j = -90;
-/*    */     }
-/* 51 */     if (i == 1)
-/*    */     {
-/* 53 */       j = -90;
-/*    */     }
-/* 55 */     GL11.glRotatef(j, 0.0F, 1.0F, 0.0F);
-/* 56 */     GL11.glRotatef(180.0F, 0.0F, 0.0F, 1.0F);
-/* 57 */     GL11.glTranslatef(0.0F, -3.0F, 0.0F);
-/* 58 */     func_147499_a(this.Texture);
-/* 59 */     GL11.glPushMatrix();
-/* 60 */     this.aModel.render(0.0625F);
-/* 61 */     GL11.glPopMatrix();
-/* 62 */     GL11.glPopMatrix();
-/*    */   }
-/*    */ 
-/*    */   
-/*    */   public void func_147500_a(TileEntity tileentity, double d, double d1, double d2, float f) {
-/* 67 */     renderAModelAt((RRTileEntityPoleStub)tileentity, d, d1, d2, f);
-/*    */   }
-/*    */ }
-
-
-/* Location:              P:\H\Downloads\jd-gui-windows-1.6.6\LampsAndTrafficlights-1.2-Minecraft_1.7.10.jar!\wthieves\mods\latl\RRTileEntityPoleStubRenderer.class
- * Java compiler version: 6 (50.0)
- * JD-Core Version:       1.1.3
+/*
+ * Decompiled with CFR 0.152.
+ * 
+ * Could not load the following classes:
+ *  net.minecraft.block.Block
+ *  net.minecraft.client.renderer.tileentity.TileEntitySpecialRenderer
+ *  net.minecraft.tileentity.TileEntity
+ *  net.minecraft.util.ResourceLocation
+ *  org.lwjgl.opengl.GL11
  */
+package wthieves.mods.latl;
+
+import net.minecraft.block.Block;
+import net.minecraft.client.renderer.tileentity.TileEntitySpecialRenderer;
+import net.minecraft.tileentity.TileEntity;
+import net.minecraft.util.ResourceLocation;
+import org.lwjgl.opengl.GL11;
+import wthieves.mods.latl.RRPoleStub;
+import wthieves.mods.latl.RRTileEntityPoleStub;
+
+public class RRTileEntityPoleStubRenderer
+extends TileEntitySpecialRenderer {
+    static int j;
+    private ResourceLocation Texture = new ResourceLocation("latl:textures/models/RRFoot.png");
+    private RRPoleStub aModel = new RRPoleStub();
+
+    public void renderAModelAt(RRTileEntityPoleStub tileentity, double d, double d1, double d2, float f) {
+        int i;
+        if (tileentity.getWorld() == null) {
+            i = 0;
+        } else {
+            Block block = tileentity.getBlockType();
+            i = tileentity.getBlockMetadata();
+            if (block != null && i == 0) {
+                i = tileentity.getBlockMetadata();
+            }
+        }
+        GL11.glPushMatrix();
+        GL11.glTranslatef((float)((float)d + 0.5f), (float)((float)d1 - 1.5f), (float)((float)d2 + 0.5f));
+        int j = 0;
+        if (i == 2) {
+            j = -90;
+        }
+        if (i == 3) {
+            j = -90;
+        }
+        if (i == 0) {
+            j = -90;
+        }
+        if (i == 1) {
+            j = -90;
+        }
+        GL11.glRotatef((float)j, (float)0.0f, (float)1.0f, (float)0.0f);
+        GL11.glRotatef((float)180.0f, (float)0.0f, (float)0.0f, (float)1.0f);
+        GL11.glTranslatef((float)0.0f, (float)-3.0f, (float)0.0f);
+        this.bindTexture(this.Texture);
+        GL11.glPushMatrix();
+        this.aModel.render(0.0625f);
+        GL11.glPopMatrix();
+        GL11.glPopMatrix();
+    }
+
+    public void renderTileEntityAt(TileEntity tileentity, double d, double d1, double d2, float f) {
+        this.renderAModelAt((RRTileEntityPoleStub)tileentity, d, d1, d2, f);
+    }
+}
+

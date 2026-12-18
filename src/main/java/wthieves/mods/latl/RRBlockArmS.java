@@ -1,122 +1,93 @@
-/*     */ package wthieves.mods.latl;
-/*     */ 
-/*     */ import cpw.mods.fml.common.network.simpleimpl.IMessage;
-/*     */ import java.util.Random;
-/*     */ import net.minecraft.block.BlockContainer;
-/*     */ import net.minecraft.block.material.Material;
-/*     */ import net.minecraft.entity.player.EntityPlayer;
-/*     */ import net.minecraft.tileentity.TileEntity;
-/*     */ import net.minecraft.util.AxisAlignedBB;
-/*     */ import net.minecraft.world.World;
-/*     */ import wthieves.mods.latl.network.AniCodec;
-/*     */ 
-/*     */ 
-/*     */ 
-/*     */ 
-/*     */ 
-/*     */ 
-/*     */ 
-/*     */ 
-/*     */ 
-/*     */ 
-/*     */ 
-/*     */ 
-/*     */ 
-/*     */ public class RRBlockArmS
-/*     */   extends BlockContainer
-/*     */ {
-/*     */   private Class anEntityClass;
-/*     */   
-/*     */   public RRBlockArmS(int i, Class class1) {
-/*  31 */     super(Material.field_151594_q);
-/*  32 */     this.anEntityClass = class1;
-/*     */   }
-/*     */ 
-/*     */   
-/*     */   public AxisAlignedBB func_149668_a(World par1World, int par2, int par3, int par4) {
-/*  37 */     return null;
-/*     */   }
-/*     */ 
-/*     */   
-/*     */   public boolean func_149662_c() {
-/*  42 */     return false;
-/*     */   }
-/*     */ 
-/*     */   
-/*     */   public boolean func_149686_d() {
-/*  47 */     return false;
-/*     */   }
-/*     */ 
-/*     */   
-/*     */   public int func_149645_b() {
-/*  52 */     return -1;
-/*     */   }
-/*     */ 
-/*     */   
-/*     */   public void func_149726_b(World world, int i, int j, int k) {
-/*  57 */     super.func_149726_b(world, i, j, k);
-/*     */   }
-/*     */   
-/*     */   public boolean blockActivated(World world, int i, int j, int k, EntityPlayer player, int un, float us, float ed, float crap) {
-/*  61 */     TileEntity tileEntity = world.func_147438_o(i, j, k);
-/*  62 */     if (tileEntity == null || player.func_70093_af()) {
-/*  63 */       return false;
-/*     */     }
-/*  65 */     return true;
-/*     */   }
-/*     */ 
-/*     */   
-/*     */   public int idDropped(int i, Random random, int j) {
-/*  70 */     return RRItemArmS.func_150891_b(mod_LampsandTrafficlights.itemRRArmS);
-/*     */   }
-/*     */ 
-/*     */   
-/*     */   public int func_149745_a(Random random) {
-/*  75 */     return 1;
-/*     */   }
-/*     */ 
-/*     */   
-/*     */   public void onNeighborBlockChange(World par1World, int par2, int par3, int par4) {
-/*  80 */     if (!par1World.field_72995_K) {
-/*     */       
-/*  82 */       RRTileEntityArmS tileE = (RRTileEntityArmS)par1World.func_147438_o(par2, par3, par4);
-/*  83 */       if (tileE != null)
-/*     */       {
-/*  85 */         if (par1World.func_147439_a(par2, par3 - 1, par4) == mod_LampsandTrafficlights.blockRRPoleStub) {
-/*     */ 
-/*     */ 
-/*     */           
-/*  89 */           RRTileEntityPoleStub tileE2 = (RRTileEntityPoleStub)par1World.func_147438_o(par2, par3 - 1, par4);
-/*  90 */           if (tileE2 != null)
-/*     */           {
-/*  92 */             if (tileE2.powered) {
-/*     */               
-/*  94 */               mod_LampsandTrafficlights.networkWrapper.sendToAll((IMessage)new AniCodec(tileE.field_145851_c, tileE.field_145848_d, tileE.field_145849_e, true));
-/*  95 */               tileE.down = true;
-/*  96 */               tileE.rotatio = 335;
-/*     */             }
-/*     */             else {
-/*     */               
-/* 100 */               mod_LampsandTrafficlights.networkWrapper.sendToAll((IMessage)new AniCodec(tileE.field_145851_c, tileE.field_145848_d, tileE.field_145849_e, false));
-/* 101 */               tileE.down = false;
-/* 102 */               tileE.rotatio = 0;
-/*     */             } 
-/*     */           }
-/*     */         } 
-/*     */       }
-/*     */     } 
-/*     */   }
-/*     */ 
-/*     */ 
-/*     */ 
-/*     */   
-/*     */   public TileEntity func_149915_a(World world, int something) {
-/* 114 */     return new RRTileEntityArmS();
-/*     */   }
-/*     */ }
-
-
-/* Location:              P:\H\Downloads\jd-gui-windows-1.6.6\LampsAndTrafficlights-1.2-Minecraft_1.7.10.jar!\wthieves\mods\latl\RRBlockArmS.class
- * Java compiler version: 6 (50.0)
- * JD-Core Version:       1.1.3
+/*
+ * Decompiled with CFR 0.152.
+ * 
+ * Could not load the following classes:
+ *  cpw.mods.fml.common.network.simpleimpl.IMessage
+ *  net.minecraft.block.BlockContainer
+ *  net.minecraft.block.material.Material
+ *  net.minecraft.entity.player.EntityPlayer
+ *  net.minecraft.item.Item
+ *  net.minecraft.tileentity.TileEntity
+ *  net.minecraft.util.AxisAlignedBB
+ *  net.minecraft.world.World
  */
+package wthieves.mods.latl;
+
+import cpw.mods.fml.common.network.simpleimpl.IMessage;
+import java.util.Random;
+import net.minecraft.block.BlockContainer;
+import net.minecraft.block.material.Material;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.item.Item;
+import net.minecraft.tileentity.TileEntity;
+import net.minecraft.util.AxisAlignedBB;
+import net.minecraft.world.World;
+import wthieves.mods.latl.RRItemArmS;
+import wthieves.mods.latl.RRTileEntityArmS;
+import wthieves.mods.latl.RRTileEntityPoleStub;
+import wthieves.mods.latl.mod_LampsandTrafficlights;
+import wthieves.mods.latl.network.AniCodec;
+
+public class RRBlockArmS
+extends BlockContainer {
+    private Class anEntityClass;
+
+    public RRBlockArmS(int i, Class class1) {
+        super(Material.circuits);
+        this.anEntityClass = class1;
+    }
+
+    public AxisAlignedBB getCollisionBoundingBoxFromPool(World par1World, int par2, int par3, int par4) {
+        return null;
+    }
+
+    public boolean isOpaqueCube() {
+        return false;
+    }
+
+    public boolean renderAsNormalBlock() {
+        return false;
+    }
+
+    public int getRenderType() {
+        return -1;
+    }
+
+    public void onBlockAdded(World world, int i, int j, int k) {
+        super.onBlockAdded(world, i, j, k);
+    }
+
+    public boolean blockActivated(World world, int i, int j, int k, EntityPlayer player, int un, float us, float ed, float crap) {
+        TileEntity tileEntity = world.getTileEntity(i, j, k);
+        return tileEntity != null && !player.isSneaking();
+    }
+
+    public int idDropped(int i, Random random, int j) {
+        return RRItemArmS.getIdFromItem((Item)mod_LampsandTrafficlights.itemRRArmS);
+    }
+
+    public int quantityDropped(Random random) {
+        return 1;
+    }
+
+    public void onNeighborBlockChange(World par1World, int par2, int par3, int par4) {
+        RRTileEntityPoleStub tileE2;
+        RRTileEntityArmS tileE;
+        if (!par1World.isRemote && (tileE = (RRTileEntityArmS)par1World.getTileEntity(par2, par3, par4)) != null && par1World.getBlock(par2, par3 - 1, par4) == mod_LampsandTrafficlights.blockRRPoleStub && (tileE2 = (RRTileEntityPoleStub)par1World.getTileEntity(par2, par3 - 1, par4)) != null) {
+            if (tileE2.powered) {
+                mod_LampsandTrafficlights.networkWrapper.sendToAll((IMessage)new AniCodec(tileE.xCoord, tileE.yCoord, tileE.zCoord, true));
+                tileE.down = true;
+                tileE.rotatio = 335;
+            } else {
+                mod_LampsandTrafficlights.networkWrapper.sendToAll((IMessage)new AniCodec(tileE.xCoord, tileE.yCoord, tileE.zCoord, false));
+                tileE.down = false;
+                tileE.rotatio = 0;
+            }
+        }
+    }
+
+    public TileEntity createNewTileEntity(World world, int something) {
+        return new RRTileEntityArmS();
+    }
+}
+

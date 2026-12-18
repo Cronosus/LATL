@@ -1,100 +1,83 @@
-/*    */ package wthieves.mods.latl;
-/*    */ 
-/*    */ import java.util.Random;
-/*    */ import net.minecraft.block.BlockContainer;
-/*    */ import net.minecraft.block.material.Material;
-/*    */ import net.minecraft.entity.player.EntityPlayer;
-/*    */ import net.minecraft.tileentity.TileEntity;
-/*    */ import net.minecraft.util.AxisAlignedBB;
-/*    */ import net.minecraft.world.World;
-/*    */ 
-/*    */ 
-/*    */ 
-/*    */ 
-/*    */ 
-/*    */ 
-/*    */ 
-/*    */ 
-/*    */ 
-/*    */ 
-/*    */ 
-/*    */ 
-/*    */ public class LATLBlockTrafficLight
-/*    */   extends BlockContainer
-/*    */ {
-/*    */   private Class anEntityClass;
-/*    */   
-/*    */   public LATLBlockTrafficLight(int i, Class class1) {
-/* 28 */     super(Material.field_151594_q);
-/* 29 */     this.anEntityClass = class1;
-/*    */   }
-/*    */ 
-/*    */ 
-/*    */ 
-/*    */   
-/*    */   public AxisAlignedBB func_149668_a(World par1World, int par2, int par3, int par4) {
-/* 36 */     func_149676_a(0.3F, 0.0F, 0.3F, 0.7F, 1.0F, 0.7F);
-/* 37 */     return null;
-/*    */   }
-/*    */ 
-/*    */   
-/*    */   public boolean func_149662_c() {
-/* 42 */     return false;
-/*    */   }
-/*    */ 
-/*    */   
-/*    */   public boolean func_149686_d() {
-/* 47 */     return false;
-/*    */   }
-/*    */ 
-/*    */   
-/*    */   public int func_149645_b() {
-/* 52 */     return -1;
-/*    */   }
-/*    */ 
-/*    */   
-/*    */   public void func_149726_b(World world, int i, int j, int k) {
-/* 57 */     super.func_149726_b(world, i, j, k);
-/*    */   }
-/*    */ 
-/*    */ 
-/*    */   
-/*    */   public TileEntity getBlockEntity() {
-/*    */     try {
-/* 64 */       return this.anEntityClass.newInstance();
-/*    */     }
-/* 66 */     catch (Exception exception) {
-/*    */       
-/* 68 */       throw new RuntimeException(exception);
-/*    */     } 
-/*    */   }
-/*    */   
-/*    */   public boolean blockActivated(World world, int i, int j, int k, EntityPlayer player, int un, float us, float ed, float crap) {
-/* 73 */     TileEntity tileEntity = world.func_147438_o(i, j, k);
-/* 74 */     if (tileEntity == null || player.func_70093_af()) {
-/* 75 */       return false;
-/*    */     }
-/* 77 */     return true;
-/*    */   }
-/*    */ 
-/*    */   
-/*    */   public TileEntity func_149915_a(World world, int something) {
-/* 82 */     return new LATLTileEntityTrafficLight();
-/*    */   }
-/*    */ 
-/*    */   
-/*    */   public int idDropped(int i, Random random, int j) {
-/* 87 */     return LATLItemTrafficLight.func_150891_b(mod_LampsandTrafficlights.itemTrafficLight);
-/*    */   }
-/*    */ 
-/*    */   
-/*    */   public int func_149745_a(Random random) {
-/* 92 */     return 1;
-/*    */   }
-/*    */ }
-
-
-/* Location:              P:\H\Downloads\jd-gui-windows-1.6.6\LampsAndTrafficlights-1.2-Minecraft_1.7.10.jar!\wthieves\mods\latl\LATLBlockTrafficLight.class
- * Java compiler version: 6 (50.0)
- * JD-Core Version:       1.1.3
+/*
+ * Decompiled with CFR 0.152.
+ * 
+ * Could not load the following classes:
+ *  net.minecraft.block.BlockContainer
+ *  net.minecraft.block.material.Material
+ *  net.minecraft.entity.player.EntityPlayer
+ *  net.minecraft.item.Item
+ *  net.minecraft.tileentity.TileEntity
+ *  net.minecraft.util.AxisAlignedBB
+ *  net.minecraft.world.World
  */
+package wthieves.mods.latl;
+
+import java.util.Random;
+import net.minecraft.block.BlockContainer;
+import net.minecraft.block.material.Material;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.item.Item;
+import net.minecraft.tileentity.TileEntity;
+import net.minecraft.util.AxisAlignedBB;
+import net.minecraft.world.World;
+import wthieves.mods.latl.LATLItemTrafficLight;
+import wthieves.mods.latl.LATLTileEntityTrafficLight;
+import wthieves.mods.latl.mod_LampsandTrafficlights;
+
+public class LATLBlockTrafficLight
+extends BlockContainer {
+    private Class anEntityClass;
+
+    public LATLBlockTrafficLight(int i, Class class1) {
+        super(Material.circuits);
+        this.anEntityClass = class1;
+    }
+
+    public AxisAlignedBB getCollisionBoundingBoxFromPool(World par1World, int par2, int par3, int par4) {
+        this.setBlockBounds(0.3f, 0.0f, 0.3f, 0.7f, 1.0f, 0.7f);
+        return null;
+    }
+
+    public boolean isOpaqueCube() {
+        return false;
+    }
+
+    public boolean renderAsNormalBlock() {
+        return false;
+    }
+
+    public int getRenderType() {
+        return -1;
+    }
+
+    public void onBlockAdded(World world, int i, int j, int k) {
+        super.onBlockAdded(world, i, j, k);
+    }
+
+    public TileEntity getBlockEntity() {
+        try {
+            return (TileEntity)this.anEntityClass.newInstance();
+        }
+        catch (Exception exception) {
+            throw new RuntimeException(exception);
+        }
+    }
+
+    public boolean blockActivated(World world, int i, int j, int k, EntityPlayer player, int un, float us, float ed, float crap) {
+        TileEntity tileEntity = world.getTileEntity(i, j, k);
+        return tileEntity != null && !player.isSneaking();
+    }
+
+    public TileEntity createNewTileEntity(World world, int something) {
+        return new LATLTileEntityTrafficLight();
+    }
+
+    public int idDropped(int i, Random random, int j) {
+        return LATLItemTrafficLight.getIdFromItem((Item)mod_LampsandTrafficlights.itemTrafficLight);
+    }
+
+    public int quantityDropped(Random random) {
+        return 1;
+    }
+}
+

@@ -1,101 +1,88 @@
-/*    */ package wthieves.mods.latl;
-/*    */ 
-/*    */ import cpw.mods.fml.relauncher.Side;
-/*    */ import cpw.mods.fml.relauncher.SideOnly;
-/*    */ import java.util.List;
-/*    */ import net.minecraft.block.Block;
-/*    */ import net.minecraft.client.renderer.texture.IIconRegister;
-/*    */ import net.minecraft.entity.player.EntityPlayer;
-/*    */ import net.minecraft.init.Blocks;
-/*    */ import net.minecraft.item.Item;
-/*    */ import net.minecraft.item.ItemStack;
-/*    */ import net.minecraft.util.MathHelper;
-/*    */ import net.minecraft.world.World;
-/*    */ 
-/*    */ 
-/*    */ 
-/*    */ 
-/*    */ 
-/*    */ 
-/*    */ 
-/*    */ 
-/*    */ public class RRItemCrossSignPole
-/*    */   extends Item
-/*    */ {
-/*    */   public RRItemCrossSignPole(int i, Block block) {}
-/*    */   
-/*    */   public void func_94581_a(IIconRegister iconRegister) {
-/* 28 */     this.field_77791_bV = iconRegister.func_94245_a("latl:ICrossSignPole");
-/*    */   }
-/*    */ 
-/*    */   
-/*    */   public boolean func_77648_a(ItemStack itemstack, EntityPlayer entityplayer, World world, int i, int j, int k, int l, float un, float us, float ed) {
-/* 33 */     if (!world.field_72995_K) {
-/*    */       
-/* 35 */       Block i1 = world.func_147439_a(i, j, k);
-/* 36 */       if (i1 == Blocks.field_150433_aE) {
-/*    */         
-/* 38 */         l = 0;
-/*    */       }
-/* 40 */       else if (i1 != Blocks.field_150395_bd) {
-/*    */         
-/* 42 */         if (l == 0)
-/*    */         {
-/* 44 */           j--;
-/*    */         }
-/* 46 */         if (l == 1)
-/*    */         {
-/* 48 */           j++;
-/*    */         }
-/* 50 */         if (l == 2)
-/*    */         {
-/* 52 */           k--;
-/*    */         }
-/* 54 */         if (l == 3)
-/*    */         {
-/* 56 */           k++;
-/*    */         }
-/* 58 */         if (l == 4)
-/*    */         {
-/* 60 */           i--;
-/*    */         }
-/* 62 */         if (l == 5)
-/*    */         {
-/* 64 */           i++;
-/*    */         }
-/*    */       } 
-/*    */       
-/* 68 */       if (itemstack.field_77994_a == 0)
-/*    */       {
-/* 70 */         return false;
-/*    */       }
-/* 72 */       Block n = world.func_147439_a(i, j - 1, k);
-/* 73 */       int x = 0;
-/*    */       
-/* 75 */       int m = MathHelper.func_76128_c((entityplayer.field_70177_z * 4.0F / 360.0F) + 0.5D) & 0x3;
-/* 76 */       Block block = mod_LampsandTrafficlights.blockRRCrossSignWPole;
-/* 77 */       if (world.func_147449_b(i, j, k, block)) {
-/*    */         
-/* 79 */         if (world.func_147439_a(i, j, k) == block)
-/*    */         {
-/* 81 */           world.func_147465_d(i, j, k, block, m, 2);
-/*    */         }
-/* 83 */         itemstack.field_77994_a--;
-/*    */       } 
-/*    */     } 
-/*    */     
-/* 87 */     return true;
-/*    */   }
-/*    */ 
-/*    */   
-/*    */   @SideOnly(Side.CLIENT)
-/*    */   public void func_77624_a(ItemStack par1ItemStack, EntityPlayer par2EntityPlayer, List<String> par3List, boolean par4) {
-/* 93 */     par3List.add("With Pole");
-/*    */   }
-/*    */ }
-
-
-/* Location:              P:\H\Downloads\jd-gui-windows-1.6.6\LampsAndTrafficlights-1.2-Minecraft_1.7.10.jar!\wthieves\mods\latl\RRItemCrossSignPole.class
- * Java compiler version: 6 (50.0)
- * JD-Core Version:       1.1.3
+/*
+ * Decompiled with CFR 0.152.
+ * 
+ * Could not load the following classes:
+ *  cpw.mods.fml.relauncher.Side
+ *  cpw.mods.fml.relauncher.SideOnly
+ *  net.minecraft.block.Block
+ *  net.minecraft.client.renderer.texture.IIconRegister
+ *  net.minecraft.entity.player.EntityPlayer
+ *  net.minecraft.init.Blocks
+ *  net.minecraft.item.Item
+ *  net.minecraft.item.ItemStack
+ *  net.minecraft.util.MathHelper
+ *  net.minecraft.world.World
  */
+package wthieves.mods.latl;
+
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
+import java.util.List;
+import net.minecraft.block.Block;
+import net.minecraft.client.renderer.texture.IIconRegister;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.init.Blocks;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
+import net.minecraft.util.MathHelper;
+import net.minecraft.world.World;
+import wthieves.mods.latl.mod_LampsandTrafficlights;
+
+public class RRItemCrossSignPole
+extends Item {
+    public RRItemCrossSignPole(int i, Block block) {
+        this.maxStackSize = 8;
+    }
+
+    public void registerIcons(IIconRegister iconRegister) {
+        this.itemIcon = iconRegister.registerIcon("latl:ICrossSignPole");
+    }
+
+    public boolean onItemUse(ItemStack itemstack, EntityPlayer entityplayer, World world, int i, int j, int k, int l, float un, float us, float ed) {
+        if (!world.isRemote) {
+            Block i1 = world.getBlock(i, j, k);
+            if (i1 == Blocks.snow) {
+                l = 0;
+            } else if (i1 != Blocks.vine) {
+                if (l == 0) {
+                    --j;
+                }
+                if (l == 1) {
+                    ++j;
+                }
+                if (l == 2) {
+                    --k;
+                }
+                if (l == 3) {
+                    ++k;
+                }
+                if (l == 4) {
+                    --i;
+                }
+                if (l == 5) {
+                    ++i;
+                }
+            }
+            if (itemstack.stackSize == 0) {
+                return false;
+            }
+            Block n = world.getBlock(i, j - 1, k);
+            boolean x = false;
+            int m = MathHelper.floor_double((double)((double)(entityplayer.rotationYaw * 4.0f / 360.0f) + 0.5)) & 3;
+            Block block = mod_LampsandTrafficlights.blockRRCrossSignWPole;
+            if (world.setBlock(i, j, k, block)) {
+                if (world.getBlock(i, j, k) == block) {
+                    world.setBlock(i, j, k, block, m, 2);
+                }
+                --itemstack.stackSize;
+            }
+        }
+        return true;
+    }
+
+    @SideOnly(value=Side.CLIENT)
+    public void addInformation(ItemStack par1ItemStack, EntityPlayer par2EntityPlayer, List par3List, boolean par4) {
+        par3List.add("With Pole");
+    }
+}
+

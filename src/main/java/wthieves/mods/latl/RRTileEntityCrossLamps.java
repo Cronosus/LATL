@@ -1,11 +1,14 @@
+/*
+ * Decompiled with CFR 0.152.
+ * 
+ * Could not load the following classes:
+ *  net.minecraft.tileentity.TileEntity
+ */
 package wthieves.mods.latl;
 
 import net.minecraft.tileentity.TileEntity;
 
-public class RRTileEntityCrossLamps extends TileEntity {}
+public class RRTileEntityCrossLamps
+extends TileEntity {
+}
 
-
-/* Location:              P:\H\Downloads\jd-gui-windows-1.6.6\LampsAndTrafficlights-1.2-Minecraft_1.7.10.jar!\wthieves\mods\latl\RRTileEntityCrossLamps.class
- * Java compiler version: 6 (50.0)
- * JD-Core Version:       1.1.3
- */
