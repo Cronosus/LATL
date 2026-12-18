@@ -26,7 +26,7 @@ extends TileEntitySpecialRenderer {
 
     public void renderAModelAt(LATLTileEntityPoleVer tileentity1, double d, double d1, double d2, float f) {
         int i;
-        if (tileentity1.getWorld() == null) {
+        if (tileentity1.getWorldObj() == null) {
             i = 0;
         } else {
             Block block = tileentity1.getBlockType();

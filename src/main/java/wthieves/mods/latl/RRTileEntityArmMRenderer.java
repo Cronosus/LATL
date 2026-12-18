@@ -31,7 +31,7 @@ extends TileEntitySpecialRenderer {
     public void renderAModelAt(RRTileEntityArmM tileentity, double d, double d1, double d2, float f) {
         int i;
         ++this.counter;
-        if (tileentity.getWorld() == null) {
+        if (tileentity.getWorldObj() == null) {
             i = 0;
         } else {
             Block block = tileentity.getBlockType();
@@ -66,16 +66,16 @@ extends TileEntitySpecialRenderer {
             ++tileentity.rotatio;
             this.aModel.setArm(-0.004f * (float)tileentity.rotatio);
             this.bindTexture(this.onoff ? this.Texture2 : this.Texture3);
-            tileentity.getWorld().playSoundEffect((double)tileentity.xCoord, (double)tileentity.yCoord, (double)tileentity.zCoord, "latl:rrding", 1.0f, 1.0f);
+            tileentity.getWorldObj().playSoundEffect((double)tileentity.xCoord, (double)tileentity.yCoord, (double)tileentity.zCoord, "latl:rrding", 1.0f, 1.0f);
         } else if (!tileentity.down && tileentity.rotatio >= 0) {
             --tileentity.rotatio;
             this.aModel.setArm(-1.34f + 0.004f * (float)(335 - tileentity.rotatio));
             this.bindTexture(this.onoff ? this.Texture2 : this.Texture3);
-            tileentity.getWorld().playSoundEffect((double)tileentity.xCoord, (double)tileentity.yCoord, (double)tileentity.zCoord, "latl:rrding", 1.0f, 1.0f);
+            tileentity.getWorldObj().playSoundEffect((double)tileentity.xCoord, (double)tileentity.yCoord, (double)tileentity.zCoord, "latl:rrding", 1.0f, 1.0f);
         } else if (tileentity.down) {
             this.aModel.setArm(-1.34f);
             this.bindTexture(this.onoff ? this.Texture2 : this.Texture3);
-            tileentity.getWorld().playSoundEffect((double)tileentity.xCoord, (double)tileentity.yCoord, (double)tileentity.zCoord, "latl:rrding", 1.0f, 1.0f);
+            tileentity.getWorldObj().playSoundEffect((double)tileentity.xCoord, (double)tileentity.yCoord, (double)tileentity.zCoord, "latl:rrding", 1.0f, 1.0f);
         } else {
             this.aModel.setArm(0.0f);
             this.bindTexture(this.Texture);

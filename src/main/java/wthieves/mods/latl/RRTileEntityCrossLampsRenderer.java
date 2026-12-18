@@ -26,7 +26,7 @@ extends TileEntitySpecialRenderer {
 
     public void renderAModelAt(RRTileEntityCrossLamps tileentity, double d, double d1, double d2, float f) {
         int i;
-        if (tileentity.getWorld() == null) {
+        if (tileentity.getWorldObj() == null) {
             i = 0;
         } else {
             Block block = tileentity.getBlockType();

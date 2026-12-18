@@ -31,7 +31,7 @@ extends TileEntitySpecialRenderer {
     public void renderAModelAt(RRTileEntityArmL tileentity, double d, double d1, double d2, float f) {
         int i;
         ++this.counter;
-        if (tileentity.getWorld() == null) {
+        if (tileentity.getWorldObj() == null) {
             i = 0;
         } else {
             Block block = tileentity.getBlockType();
