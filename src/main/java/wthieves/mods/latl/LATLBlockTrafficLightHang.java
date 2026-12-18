@@ -19,7 +19,6 @@ import net.minecraft.item.Item;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.world.World;
-import wthieves.mods.latl.LATLItemTrafficLight;
 import wthieves.mods.latl.LATLTileEntityTrafficLightHang;
 import wthieves.mods.latl.mod_LampsandTrafficlights;
 
@@ -70,8 +69,9 @@ extends TechnicalBlock {
         return new LATLTileEntityTrafficLightHang();
     }
 
-    public int idDropped(int i, Random random, int j) {
-        return LATLItemTrafficLight.getIdFromItem((Item)mod_LampsandTrafficlights.itemTrafficLight);
+    @Override
+    public Item getItemDropped(int metadata, Random random, int fortune) {
+        return mod_LampsandTrafficlights.itemTrafficLight;
     }
 
     public int quantityDropped(Random random) {
