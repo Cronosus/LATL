@@ -13,7 +13,6 @@
 package wthieves.mods.latl;
 
 import java.util.Random;
-import net.minecraft.block.BlockContainer;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
@@ -24,7 +23,7 @@ import wthieves.mods.latl.LATLItemPoleHor;
 import wthieves.mods.latl.mod_LampsandTrafficlights;
 
 public class LATLBlockPoleHor
-extends BlockContainer {
+extends TechnicalBlock {
     static int el;
     private Class anEntityClass;
 
