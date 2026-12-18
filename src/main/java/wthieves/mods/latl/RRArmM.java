@@ -21,7 +21,6 @@ import net.minecraft.item.Item;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.world.World;
-import wthieves.mods.latl.RRItemArmM;
 import wthieves.mods.latl.RRTileEntityArmM;
 import wthieves.mods.latl.RRTileEntityPoleStub;
 import wthieves.mods.latl.mod_LampsandTrafficlights;
@@ -61,8 +60,9 @@ extends TechnicalBlock {
         return tileEntity != null && !player.isSneaking();
     }
 
-    public int idDropped(int i, Random random, int j) {
-        return RRItemArmM.getIdFromItem((Item)mod_LampsandTrafficlights.itemRRArmM);
+    @Override
+    public Item getItemDropped(int metadata, Random random, int fortune) {
+        return mod_LampsandTrafficlights.itemRRArmM;
     }
 
     public int quantityDropped(Random random) {
