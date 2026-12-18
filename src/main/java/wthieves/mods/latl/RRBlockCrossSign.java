@@ -13,19 +13,17 @@
 package wthieves.mods.latl;
 
 import java.util.Random;
-import net.minecraft.block.BlockContainer;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.world.World;
-import wthieves.mods.latl.RRItemCrossSign;
 import wthieves.mods.latl.RRTileEntityCrossSign;
 import wthieves.mods.latl.mod_LampsandTrafficlights;
 
 public class RRBlockCrossSign
-extends BlockContainer {
+extends TechnicalBlock {
     private Class anEntityClass;
 
     public RRBlockCrossSign(int i, Class class1) {
@@ -71,8 +69,9 @@ extends BlockContainer {
         return new RRTileEntityCrossSign();
     }
 
-    public int idDropped(int i, Random random, int j) {
-        return RRItemCrossSign.getIdFromItem((Item)mod_LampsandTrafficlights.itemRRCrossSign);
+    @Override
+    public Item getItemDropped(int metadata, Random random, int fortune) {
+        return mod_LampsandTrafficlights.itemRRCrossSign;
     }
 
     public int quantityDropped(Random random) {

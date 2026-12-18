@@ -13,19 +13,17 @@
 package wthieves.mods.latl;
 
 import java.util.Random;
-import net.minecraft.block.BlockContainer;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.world.World;
-import wthieves.mods.latl.LATLItemSimpleLamppost;
 import wthieves.mods.latl.LATLTileEntitySimpleLamppost;
 import wthieves.mods.latl.mod_LampsandTrafficlights;
 
 public class LATLBlockSimpleLamppost
-extends BlockContainer {
+extends TechnicalBlock {
     private Class anEntityClass;
 
     public LATLBlockSimpleLamppost(int i, Class class1) {
@@ -72,8 +70,9 @@ extends BlockContainer {
         return new LATLTileEntitySimpleLamppost();
     }
 
-    public int idDropped(int i, Random random, int j) {
-        return LATLItemSimpleLamppost.getIdFromItem((Item)mod_LampsandTrafficlights.itemSimpleLamppost);
+    @Override
+    public Item getItemDropped(int metadata, Random random, int fortune) {
+        return mod_LampsandTrafficlights.itemSimpleLamppost;
     }
 
     public int quantityDropped(Random random) {

@@ -9,8 +9,12 @@
 package wthieves.mods.latl.proxy;
 
 import cpw.mods.fml.client.registry.ClientRegistry;
+import cpw.mods.fml.common.Loader;
 import cpw.mods.fml.relauncher.Side;
+import java.lang.reflect.Method;
+import net.minecraft.block.Block;
 import net.minecraft.client.renderer.tileentity.TileEntitySpecialRenderer;
+import net.minecraft.item.ItemStack;
 import wthieves.mods.latl.LATLTileEntityDoubleLamppost;
 import wthieves.mods.latl.LATLTileEntityDoubleLamppostRenderer;
 import wthieves.mods.latl.LATLTileEntityLamppost;
@@ -72,6 +76,41 @@ extends CommonProxy {
     }
 
     public void Events() {
+    }
+
+    @Override
+    public void hideTechnicalBlocksInNei() {
+        if (!Loader.isModLoaded("NotEnoughItems")) {
+            return;
+        }
+
+        try {
+            Method hideItem = Class.forName("codechicken.nei.api.API").getMethod("hideItem", ItemStack.class);
+            Block[] blocks = {
+                mod_LampsandTrafficlights.blockLamppost,
+                mod_LampsandTrafficlights.blockDoubleLamppost,
+                mod_LampsandTrafficlights.blockSimpleLamppost,
+                mod_LampsandTrafficlights.blockTrafficLight,
+                mod_LampsandTrafficlights.blockTrafficLightHang,
+                mod_LampsandTrafficlights.blockTrafficLightOnwall,
+                mod_LampsandTrafficlights.blockPoleHor,
+                mod_LampsandTrafficlights.blockPoleVer,
+                mod_LampsandTrafficlights.blockPoleKnick,
+                mod_LampsandTrafficlights.blockRRArmL,
+                mod_LampsandTrafficlights.blockRRArmM,
+                mod_LampsandTrafficlights.blockRRArmS,
+                mod_LampsandTrafficlights.blockRRCrossLamps,
+                mod_LampsandTrafficlights.blockRRCrossSign,
+                mod_LampsandTrafficlights.blockRRCrossSignWPole,
+                mod_LampsandTrafficlights.blockRRPoleStub
+            };
+            for (Block block : blocks) {
+                hideItem.invoke(null, new ItemStack(block, 1, Short.MAX_VALUE));
+            }
+        } catch (ReflectiveOperationException e) {
+            System.err.println("LATL: Could not hide technical blocks in NEI.");
+            e.printStackTrace();
+        }
     }
 }
 

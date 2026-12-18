@@ -17,6 +17,9 @@ implements IGuiHandler {
     public void registerRenderInformation() {
     }
 
+    public void hideTechnicalBlocksInNei() {
+    }
+
     public Object getServerGuiElement(int ID, EntityPlayer player, World world, int x, int y, int z) {
         return null;
     }
