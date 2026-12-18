@@ -93,8 +93,9 @@ extends TechnicalBlock {
         return new RRTileEntityPoleStub();
     }
 
-    public int idDropped(int i, Random random, int j) {
-        return RRItemPoleStub.getIdFromItem((Item)mod_LampsandTrafficlights.itemRRPoleStub);
+    @Override
+    public Item getItemDropped(int metadata, Random random, int fortune) {
+        return mod_LampsandTrafficlights.itemRRPoleStub;
     }
 
     public int quantityDropped(Random random) {
