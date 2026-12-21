@@ -19,7 +19,6 @@ import net.minecraft.item.Item;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.world.World;
-import wthieves.mods.latl.LATLItemPoleVer;
 import wthieves.mods.latl.mod_LampsandTrafficlights;
 
 public class LATLBlockPoleVer
@@ -67,8 +66,9 @@ extends TechnicalBlock {
         return tileEntity != null && !player.isSneaking();
     }
 
-    public int idDropped(int i, Random random, int j) {
-        return LATLItemPoleVer.getIdFromItem((Item)mod_LampsandTrafficlights.itemPoleVer);
+    @Override
+    public Item getItemDropped(int metadata, Random random, int fortune) {
+        return mod_LampsandTrafficlights.itemPoleVer;
     }
 
     public int quantityDropped(Random random) {

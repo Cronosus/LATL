@@ -15,21 +15,19 @@ package wthieves.mods.latl;
 
 import cpw.mods.fml.common.network.simpleimpl.IMessage;
 import java.util.Random;
-import net.minecraft.block.BlockContainer;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.world.World;
-import wthieves.mods.latl.RRItemArmS;
 import wthieves.mods.latl.RRTileEntityArmS;
 import wthieves.mods.latl.RRTileEntityPoleStub;
 import wthieves.mods.latl.mod_LampsandTrafficlights;
 import wthieves.mods.latl.network.AniCodec;
 
 public class RRBlockArmS
-extends BlockContainer {
+extends TechnicalBlock {
     private Class anEntityClass;
 
     public RRBlockArmS(int i, Class class1) {
@@ -62,8 +60,9 @@ extends BlockContainer {
         return tileEntity != null && !player.isSneaking();
     }
 
-    public int idDropped(int i, Random random, int j) {
-        return RRItemArmS.getIdFromItem((Item)mod_LampsandTrafficlights.itemRRArmS);
+    @Override
+    public Item getItemDropped(int metadata, Random random, int fortune) {
+        return mod_LampsandTrafficlights.itemRRArmS;
     }
 
     public int quantityDropped(Random random) {

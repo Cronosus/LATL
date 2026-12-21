@@ -19,7 +19,6 @@ import net.minecraft.item.Item;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.world.World;
-import wthieves.mods.latl.LATLItemPoleKnick;
 import wthieves.mods.latl.LATLTileEntityPoleKnick;
 import wthieves.mods.latl.mod_LampsandTrafficlights;
 
@@ -72,8 +71,9 @@ extends TechnicalBlock {
         return new LATLTileEntityPoleKnick();
     }
 
-    public int idDropped(int i, Random random, int j) {
-        return LATLItemPoleKnick.getIdFromItem((Item)mod_LampsandTrafficlights.itemPoleKnick);
+    @Override
+    public Item getItemDropped(int metadata, Random random, int fortune) {
+        return mod_LampsandTrafficlights.itemPoleKnick;
     }
 
     public int quantityDropped(Random random) {
